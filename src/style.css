@@ -1,4 +1,4 @@
-/* ---------reset css ---------*/
+/* ----- reset css start ---- */
 
 * {
   box-sizing: border-box;
@@ -169,8 +169,102 @@ input,
 select {
   vertical-align: middle;
 }
+/* ----- reset css end ---- */
 
-/* ---------reset css ---------*/
+/* ----- original css start ---- */
 
+body {
+  background-color: #000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
+.calculator {
+  width: 100%;
+  max-width: 320px;
+  padding: 20px;
+}
 
+.display {
+  background-color: #000;
+  color: #fff;
+  font-size: 64px;
+  text-align: right;
+  padding-right: 15px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.buttons-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  place-content: center;
+  place-items: center;
+}
+
+.btn {
+  border: none;
+  font-size: 28px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:active {
+  opacity: 0.5;
+}
+
+.btn-number {
+  background-color: #333;
+  color: #fff;
+}
+
+.btn-operator {
+  background-color: #ff9500;
+  color: #fff;
+}
+
+.btn-clear {
+  background-color: #a5a5a5;
+  color: #000;
+}
+
+.btn-equal {
+  background-color: #ff9500;
+  color: #fff;
+}
+
+.btn-number:nth-child(17) {
+  grid-column: span 2;
+  width: 130px;
+  height: 55px;
+  border-radius: 35px;
+}
+
+@media (min-width: 600px) {
+  .calculator {
+    max-width: 800px;
+  }
+  .display {
+    font-size: 85px;
+  }
+  .btn {
+    width: 200px;
+    height: 60px;
+    border-radius: 35px;
+    font-size: 35px;
+  }
+  .btn-number:nth-child(17) {
+    width: 420px;
+    height: 60px;
+    border-radius: 35px;
+  }
+}
+
+/* ----- original css end ---- */
