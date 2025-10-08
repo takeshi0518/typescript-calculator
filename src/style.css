@@ -260,6 +260,7 @@ body {
   }
   .display {
     font-size: 85px;
+    padding-right: 10px;
   }
   .buttons-wrapper-horizontal {
     display: flex;

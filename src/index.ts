@@ -1,48 +1,68 @@
 import './style.css';
 
-// let isHorizontalLayout = false;
+let originalButtonsArray: Element[] = [];
 
-// function createHorizontalLayout(): void {
-//   const calculator = document.querySelector('.calculator') as HTMLDivElement;
-//   const buttonsWrapper = document.querySelector(
-//     '.buttons-wrapper'
-//   ) as HTMLDivElement;
+function createHorizontalLayout(): void {
+  const calculator = document.querySelector('.calculator') as HTMLDivElement;
+  const buttonsWrapper = document.querySelector(
+    '.buttons-wrapper'
+  ) as HTMLDivElement;
 
-//   const numberButtons = document.querySelectorAll('.btn-number');
-//   const operatorButtons = document.querySelectorAll(
-//     '.btn-equal, .btn-operator, .btn-clear'
-//   );
+  if (originalButtonsArray.length === 0) {
+    originalButtonsArray = Array.from(buttonsWrapper.querySelectorAll('.btn'));
+  }
 
-//   const horizontalWrapper = document.createElement('div');
-//   horizontalWrapper.classList.add('buttons-wrapper-horizontal');
+  const numberButtons = buttonsWrapper.querySelectorAll('.btn-number');
+  const operatorButtons = buttonsWrapper.querySelectorAll(
+    '.btn-equal, .btn-operator, .btn-clear'
+  );
 
-//   const numbersGroup = document.createElement('div');
-//   numbersGroup.classList.add('numbers-group');
+  const horizontalWrapper = document.createElement('div');
+  horizontalWrapper.classList.add('buttons-wrapper-horizontal');
 
-//   const operatorsGroup = document.createElement('div');
-//   operatorsGroup.classList.add('operators-group');
+  const numbersGroup = document.createElement('div');
+  numbersGroup.classList.add('numbers-group');
 
-//   numberButtons.forEach((btn) => numbersGroup.appendChild(btn));
-//   operatorButtons.forEach((btn) => operatorsGroup.appendChild(btn));
+  const operatorsGroup = document.createElement('div');
+  operatorsGroup.classList.add('operators-group');
 
-//   horizontalWrapper.appendChild(numbersGroup);
-//   horizontalWrapper.appendChild(operatorsGroup);
+  numberButtons.forEach((btn) => numbersGroup.appendChild(btn));
+  operatorButtons.forEach((btn) => operatorsGroup.appendChild(btn));
 
-//   buttonsWrapper.style.display = 'none';
-//   calculator.appendChild(horizontalWrapper);
-// }
+  horizontalWrapper.appendChild(numbersGroup);
+  horizontalWrapper.appendChild(operatorsGroup);
 
-// function restoreVerticalLayout() {
-//   const buttonsWrapper = document.querySelector(
-//     '.buttons-wrapper'
-//   ) as HTMLDivElement;
-//   const horizontalWrapper = document.querySelector(
-//     '.horizontalWrapper'
-//   ) as HTMLDivElement;
+  buttonsWrapper.style.display = 'none';
+  calculator.appendChild(horizontalWrapper);
+}
 
-//   const allButtons = horizontalWrapper.querySelectorAll('.btn');
-//   allButtons.forEach((btn) => buttonsWrapper.appendChild(btn));
+function restoreVerticalLayout(): void {
+  const buttonsWrapper = document.querySelector(
+    '.buttons-wrapper'
+  ) as HTMLDivElement;
+  const horizontalWrapper = document.querySelector(
+    '.buttons-wrapper-horizontal'
+  ) as HTMLDivElement;
 
-//   horizontalWrapper.remove();
-//   buttonsWrapper.style.display = 'grid';
-// }
+  if (!horizontalWrapper) return;
+
+  originalButtonsArray.forEach((btn) => buttonsWrapper.appendChild(btn));
+
+  horizontalWrapper.remove();
+  buttonsWrapper.style.display = 'grid';
+}
+
+function handleLayout(): void {
+  const isWideScreen = window.innerWidth >= 1200;
+  const horizontalExists =
+    document.querySelector('.buttons-wrapper-horizontal') !== null;
+
+  if (isWideScreen && !horizontalExists) {
+    createHorizontalLayout();
+  } else if (!isWideScreen && horizontalExists) {
+    restoreVerticalLayout();
+  }
+}
+
+addEventListener('resize', handleLayout);
+addEventListener('DOMContentLoaded', handleLayout);
