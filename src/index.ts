@@ -13,3 +13,6 @@ new CalculatorLayout({
     allButtons: '.btn',
   },
 });
+
+// const display = document.querySelector('.display');
+// const allButtons = Array.from(document.querySelectorAll('.btn'));
