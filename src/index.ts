@@ -1,6 +1,7 @@
 import './style.css';
 import { CalculatorLayout } from './calculatorLayout';
 import { Calculator } from './calculator';
+import { CalculatorUI } from './calculatorUI';
 
 new CalculatorLayout({
   selectors: {
@@ -14,30 +15,5 @@ new CalculatorLayout({
     allButtons: '.btn',
   },
 });
-
 const calculator = new Calculator();
-
-const display = document.querySelector('.display') as HTMLElement;
-
-const allButtons: HTMLElement[] = Array.from(document.querySelectorAll('.btn'));
-allButtons.forEach((btn: HTMLElement) => {
-  btn.addEventListener('click', (e: MouseEvent) => {
-    const target = e.currentTarget as HTMLElement;
-    const value = target.dataset.value;
-
-    if (!value) return;
-
-    if (btn.classList.contains('btn-number')) {
-      calculator.inputNumber(value);
-      display.textContent = calculator.getDisplayValue();
-    } else if (btn.classList.contains('btn-operator')) {
-      calculator.inputOperator(value);
-    } else if (btn.classList.contains('btn-equal')) {
-      calculator.calculate();
-      display.textContent = calculator.getDisplayValue();
-    } else if (btn.classList.contains('btn-clear')) {
-      calculator.clear();
-      display.textContent = calculator.getDisplayValue();
-    }
-  });
-});
+new CalculatorUI(calculator);
