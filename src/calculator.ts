@@ -1,7 +1,8 @@
 export class Calculator {
+  private currentOperatorValue = '';
   private currentValue: string = '0';
   private previousValue: string = '';
-  private opelator: string | null = null;
+  private operator: string | null = null;
   private shouldResetDisplay: boolean = false;
 
   inputNumber(num: string): void {
@@ -16,18 +17,19 @@ export class Calculator {
 
   inputOperator(op: string): void {
     this.previousValue = this.currentValue;
-    this.opelator = op;
+    this.operator = op;
+    this.currentOperatorValue = op;
     this.shouldResetDisplay = true;
   }
 
   calculate(): void {
-    if (this.opelator === null) return;
+    if (this.operator === null) return;
 
     const current = parseFloat(this.currentValue);
     const prev = parseFloat(this.previousValue);
     let result: number = 0;
 
-    switch (this.opelator) {
+    switch (this.operator) {
       case '+':
         result = prev + current;
         break;
@@ -45,18 +47,22 @@ export class Calculator {
     }
 
     this.currentValue = String(result);
-    this.opelator = null;
+    this.operator = null;
     this.shouldResetDisplay = true;
   }
 
   clear(): void {
     this.currentValue = '0';
-    this.currentValue = '';
-    this.opelator = null;
+    this.previousValue = '';
+    this.operator = null;
+    this.currentOperatorValue = '';
     this.shouldResetDisplay = false;
   }
 
   getDisplayValue(): string {
     return this.currentValue;
+  }
+  getOperatorValue(): string {
+    return this.currentOperatorValue;
   }
 }

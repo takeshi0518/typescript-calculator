@@ -197,7 +197,7 @@ body {
   overflow: hidden;
 }
 
-.display-operator {
+.operator-display {
   height: 40px;
   color: #fff;
   font-size: 32px;
@@ -269,7 +269,7 @@ body {
     font-size: 85px;
     padding-right: 10px;
   }
-  .display-operator {
+  .operator-display {
     padding-right: 10px;
     font-size: 42px;
   }
