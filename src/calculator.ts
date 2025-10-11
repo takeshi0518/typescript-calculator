@@ -4,8 +4,13 @@ export class Calculator {
   private previousValue: string = '';
   private operator: string | null = null;
   private shouldResetDisplay: boolean = false;
+  private isAfterCalculation: boolean = false;
 
   inputNumber(num: string): void {
+    if (this.isAfterCalculation) {
+      this.currentOperatorValue = '';
+      this.isAfterCalculation = false;
+    }
     if (this.shouldResetDisplay) {
       this.currentValue = num;
       this.shouldResetDisplay = false;
@@ -16,6 +21,7 @@ export class Calculator {
   }
 
   inputOperator(op: string): void {
+    this.isAfterCalculation = false;
     this.previousValue = this.currentValue;
     this.operator = op;
     this.currentOperatorValue = op;
@@ -25,6 +31,8 @@ export class Calculator {
   calculate(): void {
     if (this.operator === null) return;
 
+    this.isAfterCalculation = true;
+    this.currentOperatorValue = '=';
     const current = parseFloat(this.currentValue);
     const prev = parseFloat(this.previousValue);
     let result: number = 0;
@@ -48,6 +56,7 @@ export class Calculator {
 
     this.currentValue = String(result);
     this.operator = null;
+    this.currentOperatorValue = '=';
     this.shouldResetDisplay = true;
   }
 
@@ -55,7 +64,6 @@ export class Calculator {
     this.currentValue = '0';
     this.previousValue = '';
     this.operator = null;
-    this.currentOperatorValue = '';
     this.shouldResetDisplay = false;
   }
 

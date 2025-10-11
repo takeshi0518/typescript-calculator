@@ -37,14 +37,15 @@ export class CalculatorUI {
 
     if (btn.classList.contains('btn-number')) {
       this.calculator.inputNumber(value);
+      this.updateOperatorDisplay();
       this.updateDisplay();
     } else if (btn.classList.contains('btn-operator')) {
       this.calculator.inputOperator(value);
       this.updateOperatorDisplay();
     } else if (btn.classList.contains('btn-equal')) {
       this.calculator.calculate();
-      this.updateOperatorDisplay();
       this.updateDisplay();
+      this.updateOperatorDisplay();
     } else if (btn.classList.contains('btn-clear')) {
       this.calculator.clear();
       this.updateDisplay();
