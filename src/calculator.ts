@@ -64,6 +64,7 @@ export class Calculator {
     this.currentValue = '0';
     this.previousValue = '';
     this.operator = null;
+    this.currentOperatorValue = '';
     this.shouldResetDisplay = false;
   }
 
