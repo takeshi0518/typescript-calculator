@@ -21,6 +21,9 @@ export class Calculator {
   }
 
   inputOperator(op: string): void {
+    if (this.operator !== null && !this.shouldResetDisplay) {
+      this.calculate();
+    }
     this.isAfterCalculation = false;
     this.previousValue = this.currentValue;
     this.operator = op;
