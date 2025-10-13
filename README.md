@@ -13,6 +13,11 @@ Vanilla TypeScript + Webpack で作成したシンプルな計算機アプリで
 
 ## スクリーンショット
 
+<div align="center">
+  <img src="./images//calculator-sp.png" alt="縦レイアウト" width="300">
+  <img src="./images//calculator-pc.png" alt="横レイアウト" width="500">
+</div>
+
 ## 機能
 
 - 基本的な四則演算(+、-、×、÷)
