@@ -34,25 +34,40 @@ Vanilla TypeScript + Webpack で作成したシンプルな計算機アプリで
 
 ## セットアップ
 
-# リポジトリをクローン
+```bash
 
-$git clone https://github.com/takeshi0518/typescript-calculator.git
+# リポジトリをクローン
+$ git clone https://github.com/takeshi0518/typescript-calculator.git
+
+```
+
+```bash
 
 # ディレクトリに移動
+$ cd typescript-calculator
 
-$cd typescript-calculator
+```
+
+```bash
 
 # 依存関係をインストール
+$ npm install
 
-$npm install
+```
 
+```bash
 # 開発サーバーを起動
 
-$npm start
+$ npm start
 
+```
+
+```bash
 ## ビルド
 
-$npm run build
+$ npm run build
+
+```
 
 ## 今後の開発予定
 
